@@ -13,6 +13,7 @@ import spring.dto.CompanyReadDto;
 import spring.listener.Event;
 import spring.service.CompanyService;
 
+import java.util.Collections;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -33,7 +34,7 @@ public class CompanyServiceTest {
 
    @Test
    void findById(){
-       Mockito.doReturn(Optional.of(new Company(COMPANY_ID)))   // it won't go to the db and search for the company, it will return the empty Company object as expected result to compare with
+       Mockito.doReturn(Optional.of(new Company(COMPANY_ID, null, Collections.emptyMap())))   // it won't go to the db and search for the company, it will return the empty Company object as expected result to compare with
                .when(companyRepository).findById(COMPANY_ID);
 
        var actualResult = companyService.findById((COMPANY_ID));
