@@ -57,24 +57,23 @@ public class CompanyRepositoryTest {
     }
 
 
-//    @Test
-//    void checkFindByQueries() {
-//        companyRepository.findByName("Google");
-////        var companies = companyRepository.findAllByNameContainingIgnoreCase("a");
-////        assertThat(companies).hasSize(3);
-//
-//    }
-//
-//    @Test
-//    void delete() {
-//        var maybeCompany = companyRepository.findById(APPLE_ID);
-//        assertTrue(maybeCompany.isPresent());
-//        maybeCompany.ifPresent(companyRepository::delete);
-//        entityManager.flush();
-//        assertTrue(companyRepository.findById(APPLE_ID).isEmpty());
-//    }
-//
-//
+    @Test
+    void delete() {
+        var maybeCompany = companyRepository.findById(APPLE_ID);
+        assertTrue(maybeCompany.isPresent());
+        maybeCompany.ifPresent(companyRepository::delete);
+        entityManager.flush();
+        assertTrue(companyRepository.findById(APPLE_ID).isEmpty());
+    }
+
+    @Test
+    void checkFindByQueries() {
+        companyRepository.findByName("Google");
+//        var companies = companyRepository.findAllByNameContainingIgnoreCase("a");
+//        assertThat(companies).hasSize(3);
+
+    }
+
 //    @Test
 //    void findById() {
 //        var company = entityManager.find(Company.class, 1);
